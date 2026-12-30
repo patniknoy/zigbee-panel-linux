@@ -64,7 +64,7 @@ Do this on the Pi with the screen.
    python3 ~/Downloads/zigbee-panel-v17.py --install
    ```
 
-   You should see "Version 17 installed." If the file is not in Downloads, change `~/Downloads`.
+   This also makes the shortcut **Zigbee Panel** on the desktop and in the Applications menu. You should see "Version 17 installed." If the file is not in Downloads, change `~/Downloads`.
 
 5. **Open it.** Double-click **Zigbee Panel** on the desktop. The first time, enter the address, username and password of the Pi that runs Zigbee. The password is used once and not saved.
 
@@ -73,6 +73,16 @@ Do this on the Pi with the screen.
 | Update | Steps 2 to 5 with the new file. Your settings and login are kept |
 | Go back | Steps 3 to 5 with a file from [older-builds](older-builds) |
 | Remove | Delete the folders `~/.local/share/zigbee-panel` and `~/.config/zigbee-panel`, and the file `zigbee-panel.desktop` on the desktop and in `~/.local/share/applications` |
+
+### Desktop shortcut
+
+Step 4 makes the shortcut for you. If you deleted it, run step 4 again, or copy it back from the menu:
+
+```bash
+cp ~/.local/share/applications/zigbee-panel.desktop "$(xdg-user-dir DESKTOP)/"
+```
+
+If the desktop asks whether you trust the shortcut, choose **Mark Executable** or **Launch Anyway**.
 
 ## How to use
 
