@@ -4,7 +4,7 @@ A desktop window for a Raspberry Pi that shows and controls Zigbee2MQTT devices.
 
 Current build: **17** (30 December 2026) · [Download](https://github.com/patniknoy/zigbee-panel-linux/releases/latest) · [Change log](CHANGELOG.md)
 
-![Zigbee Panel in the Default window](screenshots/default.png)
+![Snap at the right side of the screen, next to a maximized text editor](screenshots/snap-with-other-window.png)
 
 *The screenshots use pretend devices, stories and photos.*
 
@@ -50,13 +50,41 @@ It was made for DietPi with the XFCE desktop and a 1920x1080 screen. Do this on 
 
 ## Screenshots
 
+### Snap next to another window
+
+See the picture at the top. With **Snap** and **Always top** on, other windows use only the rest of the screen, also when they are maximized.
+
 ### Snap
 
 A narrow strip at the side of the screen, with all cards in one column.
 
-<img src="screenshots/snap.png" alt="Zigbee Panel in Snap" width="285"> <img src="screenshots/snap-settings.png" alt="Snap with the mouse on the clock: the setting buttons appear" width="285">
+| Normal | Mouse on the clock | Power menu |
+|---|---|---|
+| ![Snap](screenshots/snap.png) | ![Snap with the setting buttons over the clock](screenshots/snap-settings.png) | ![Snap with the power menu](screenshots/snap-power-menu.png) |
 
-*Right: with the mouse on the clock. Click the clock below the buttons for the power menu.*
+| Pump warning | Night mode |
+|---|---|
+| ![Snap with an orange pump card](screenshots/snap-pump-warning.png) | ![Snap with night colours](screenshots/snap-night.png) |
+
+### Default window
+
+The four buttons at the top right change the window.
+
+![Zigbee Panel in the Default window](screenshots/default.png)
+
+### Power menu
+
+Click the clock. In Snap, click the part of the clock below the setting buttons.
+
+![Default window with the power menu](screenshots/power-menu.png)
+
+### Pump warning
+
+![The pump's card is orange because the pump runs longer than 30 minutes](screenshots/pump-warning.png)
+
+### Night mode
+
+![Zigbee Panel with night colours](screenshots/night.png)
 
 ### Settings
 
@@ -72,15 +100,13 @@ Put the mouse on the news box and click **Settings**.
 | Night mode | darker colours between the chosen hours |
 | Pump warning | how long the pump may run before its card turns orange |
 
-### Pump warning
+### Details of a device
 
-![The pump's card is orange because the pump runs longer than 30 minutes](screenshots/pump-warning.png)
-
-### Night mode
-
-![Zigbee Panel with night colours](screenshots/night.png)
+![Details window with switches and readings](screenshots/details.png)
 
 ### Full-screen photo
+
+Click a story in the news box.
 
 ![A news photo in full screen, with the panel in Snap](screenshots/full-screen.png)
 
