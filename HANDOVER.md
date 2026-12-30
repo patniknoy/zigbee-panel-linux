@@ -56,7 +56,7 @@ Remember:
 ### With every new build, do all of these
 
 1. `VERSION`, `BUILT` and the number in the file name
-2. `README.md`: file name and number in "How to install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section
+2. `README.md`: file name and number in "Install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section
 3. `HANDOVER.md`: every section that changed, and the history
 4. `CHANGELOG.md`
 5. `README-FIRST.txt`: the build number
@@ -80,7 +80,7 @@ Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
 - No arrows in the news box, only the glow.
 - Titles: at most 3 lines in Snap, 2 in other windows.
 - The build line shows the full date, with two empty lines above it.
-- Short, plain English, without comparisons.
+- Short, plain English, without comparisons. Keep the README short: simple words, no long sentences.
 
 ## 5. The system
 
