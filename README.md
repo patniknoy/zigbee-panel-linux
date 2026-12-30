@@ -64,7 +64,7 @@ It was made for DietPi with the XFCE desktop and a 1920x1080 screen. Do this on 
 
 **Update:** the same steps 2 to 5 with the newer file. Your settings and login are kept.
 
-**Go back:** run step 4 with an older file.
+**Go back:** run step 4 with an older file, from [older-builds](older-builds).
 
 **Remove:** delete the folders `~/.local/share/zigbee-panel` and `~/.config/zigbee-panel`, and the file `zigbee-panel.desktop` on the desktop and in `~/.local/share/applications`.
 
@@ -177,6 +177,10 @@ Never put the folder `~/.config/zigbee-panel` in this repo or share it. It holds
 ## More
 
 [HANDOVER.md](HANDOVER.md) explains how the code is built, how to run the tests, the open points and the history of all builds.
+
+## License
+
+[MIT](LICENSE): you may use, change and share it, as long as the license text stays with it.
 
 ## Contributors
 

@@ -106,7 +106,8 @@ Device names are compared without looking at capitals, spaces or underscores.
 4. `CHANGELOG.md`
 5. `README-FIRST.txt`: the build number
 6. The tests: add the new features, then run `unit.py` and `scenarios.sh all`
-7. GitHub: push, then a release with how to install at the top, the change log in detail and the file `zigbee-panel-vNN.py`
+7. GitHub: push, then a release with the change log in detail and the file `zigbee-panel-vNN.py`. How to install is only in the README
+8. Previous builds are never deleted: move the last `.py` file to `older-builds/`, and keep every release
 
 Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
 
