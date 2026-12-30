@@ -1,0 +1,20 @@
+name: Release a new build
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'patniknoy/zigbee-panel-linux'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the release from the change log
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          build=${TAG#v}
+          { echo "## Change log"; awk -v b="$build" '/^## Build /{p=($3==b);next} p' CHANGELOG.md; } > notes.md
+          gh release create "$TAG" "zigbee-panel-v$build.py" --verify-tag --title "Zigbee Panel build $build" --notes-file notes.md

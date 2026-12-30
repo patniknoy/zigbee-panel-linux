@@ -96,7 +96,11 @@ Device names are compared without looking at capitals, spaces or underscores.
 - The build line shows the full date, with two empty lines above it.
 - Short, plain English, without comparisons.
 
-- **The repo is public.** Never write the owner's address, username, room names or other private details in the program, documents, tests, screenshots, commits or releases. Use the example names. Only "DTA" in the build line stays. Search for private words before every push.
+### Two repos
+
+- `zigbee-panel-linux-private` is where the work is done. `zigbee-panel-linux` is its public mirror: never change that one by hand, because the next mirror replaces it.
+- Every push to `main` of the private repo is mirrored automatically: only the newest files, without the history. A new build number also gets a release, with the text from `CHANGELOG.md`.
+- The mirror stops when it finds a private word. Still, never write the owner's address, username, room names or other private details in files that are mirrored. Use the example names. Only "DTA" in the build line stays. Pictures are not checked: look at them.
 
 ### With every build, update all of these
 
@@ -106,7 +110,7 @@ Device names are compared without looking at capitals, spaces or underscores.
 4. `CHANGELOG.md`
 5. `README-FIRST.txt`: the build number
 6. The tests: add the new features, then run `unit.py` and `scenarios.sh all`
-7. GitHub: push, then a release with the change log in detail and the file `zigbee-panel-vNN.py`. How to install is only in the README
+7. GitHub: push to the private repo. The mirror and the release follow by themselves; check both. How to install is only in the README
 8. Previous builds are never deleted: move the last `.py` file to `older-builds/`, and keep every release
 
 Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
