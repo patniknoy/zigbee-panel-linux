@@ -4,9 +4,29 @@ A desktop window for a Raspberry Pi that shows and controls Zigbee2MQTT devices.
 
 Current build: **17** (30 December 2026) · [Download](https://github.com/patniknoy/zigbee-panel-linux/releases/latest) · [Change log](CHANGELOG.md)
 
-![Snap at the right side of the screen, next to a maximized text editor](screenshots/snap-with-other-window.png)
+<p align="center">
+<img src="screenshots/snap-with-other-window.png" width="49%" alt="Snap next to another window">
+<img src="screenshots/full-screen.png" width="49%" alt="Full-screen photo">
+</p>
 
-*The screenshots use pretend devices, stories and photos.*
+<p align="center">
+<img src="screenshots/default.png" width="24%" alt="Default window">
+<img src="screenshots/power-menu.png" width="24%" alt="Power menu">
+<img src="screenshots/pump-warning.png" width="24%" alt="Pump warning">
+<img src="screenshots/night.png" width="24%" alt="Night mode">
+</p>
+
+<p align="center">
+<img src="screenshots/snap.png" width="8%" alt="Snap">
+<img src="screenshots/snap-settings.png" width="8%" alt="Snap with the setting buttons">
+<img src="screenshots/snap-power-menu.png" width="8%" alt="Snap with the power menu">
+<img src="screenshots/snap-pump-warning.png" width="8%" alt="Snap with a pump warning">
+<img src="screenshots/snap-night.png" width="8%" alt="Snap at night">
+<img src="screenshots/settings.png" width="29%" alt="Settings">
+<img src="screenshots/details.png" width="25%" alt="Details of a device">
+</p>
+
+*Click a picture to see it in full size. The screenshots use pretend devices, stories and photos.*
 
 ## What it does
 
@@ -52,7 +72,9 @@ It was made for DietPi with the XFCE desktop and a 1920x1080 screen. Do this on 
 
 ### Snap next to another window
 
-See the picture at the top. With **Snap** and **Always top** on, other windows use only the rest of the screen, also when they are maximized.
+With **Snap** and **Always top** on, other windows use only the rest of the screen, also when they are maximized.
+
+![Snap at the right side of the screen, next to a maximized text editor](screenshots/snap-with-other-window.png)
 
 ### Snap
 

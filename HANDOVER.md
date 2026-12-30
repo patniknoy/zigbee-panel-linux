@@ -101,7 +101,7 @@ Device names are compared without looking at capitals, spaces or underscores.
 ### With every build, update all of these
 
 1. `VERSION`, `BUILT` and the number in the file name
-2. `README.md`: file name and number in "How to install", and new screenshots of every window and state that looks different; the README shows them all
+2. `README.md`: file name and number in "How to install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section
 3. `HANDOVER.md`: every section that changed, and the history
 4. `CHANGELOG.md`
 5. `README-FIRST.txt`: the build number
