@@ -63,10 +63,10 @@ Using one Pi for everything has not been tested.
 | Software | Needed | Used now | What it is for |
 |---|---|---|---|
 | DietPi, or another Debian system | Debian 11 or newer | Debian 13.8, 64-bit | The system |
-| XFCE with xfwm4 | 4.18 or newer | 4.20 | The desktop and its windows |
+| XFCE with xfwm4 | the version in your Debian | 4.20 | The desktop and its windows |
 | Python | 3.9 or newer | 3.13 | Runs the panel |
 | Tk (`python3-tk`) | 8.6 | 8.6 | Draws the window |
-| Pillow (`python3-pil.imagetk`) | 10.2 or newer | 11.1 | Photos and smooth edges |
+| Pillow (`python3-pil.imagetk`) | the version in your Debian | 11.1 | Photos and smooth edges |
 | OpenSSH client | 8.4 or newer | 10.0 | The connection to the second Pi |
 
 Step 1 below installs Python, Tk, Pillow and OpenSSH.
@@ -81,7 +81,7 @@ Step 1 below installs Python, Tk, Pillow and OpenSSH.
 
 Zigbee2MQTT and Mosquitto must already work. Mosquitto must accept connections from that Pi itself without a password.
 
-"Used now" is what runs on the Pi of the owner. Older versions than that were not all tested.
+"Used now" is what runs on the Pi of the owner. The oldest versions were not tested.
 
 ## How to install
 
