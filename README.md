@@ -60,8 +60,30 @@ Using one Pi for everything has not been tested.
 
 ### Software
 
-- **On the Pi with the screen:** DietPi with the XFCE desktop. The packages are in step 1 below.
-- **On the second Pi:** Zigbee2MQTT and Mosquitto, already working, and SSH login turned on. Mosquitto must accept connections from that Pi itself without a password.
+**On the Pi with the screen**
+
+| Software | Version | What it is for |
+|---|---|---|
+| DietPi, or another Debian system | Debian 11 or newer | The system |
+| XFCE with xfwm4 | tested with 4.18 | The desktop and its windows |
+| Python | 3.9 or newer, tested with 3.12 | Runs the panel |
+| Tk (`python3-tk`) | 8.6 | Draws the window |
+| Pillow (`python3-pil.imagetk`) | tested with 10.2 | Photos and smooth edges |
+| OpenSSH client | 8.4 or newer | The connection to the second Pi |
+
+Step 1 below installs Python, Tk, Pillow and OpenSSH.
+
+**On the second Pi**
+
+| Software | Version | What it is for |
+|---|---|---|
+| Zigbee2MQTT | 1.17 or newer | Talks to the Zigbee devices |
+| Mosquitto | any version with MQTT 3.1.1 | Passes the messages on |
+| OpenSSH server | any recent version | Lets the panel log in |
+
+Zigbee2MQTT and Mosquitto must already work. Mosquitto must accept connections from that Pi itself without a password.
+
+"Or newer" is what the program needs. "Tested with" is what the tests ran on.
 
 ## How to install
 
