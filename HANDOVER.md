@@ -1,12 +1,90 @@
 # Zigbee Panel: handover
 
-Build 17, Wednesday, 30 December 2026. File: `zigbee-panel-v17.py`.
+Build 17. These notes were updated on Wednesday, 30 December 2026.
 
-This guide is for the owner, and for whoever changes the program next (a person or Claude).
+They are for the owner, and for whoever changes the panel next (a person or Claude). Read parts 1 to 3 first.
 
-## 1. What it is
+## 1. Where we are now
 
-A desktop window that shows and controls Zigbee2MQTT devices, with a big clock, a power menu and a news box. One Python file using Tkinter.
+**Done**
+
+- Build 17 is finished, tested on a pretend screen, and released.
+- The private repo is the working place. The public repo follows it by itself.
+- The panel runs on the owner's Pi in Snap. The card order, bathroom timer, pump icon, pump times and power readings show there.
+
+**Still to check**
+
+- Which build is on the Pi: look at the bottom of the Settings window. It must say build 17.
+- The orange pump warning with the real pump.
+- Night mode on the real screen.
+- The automatic release. It runs for the first time with build 18.
+
+**To do later, if the owner wants**
+
+- Find out why Tempo shows no photos (part 10).
+
+No new change to the panel has been asked for yet.
+
+## 2. The two repos
+
+| Repo | Use |
+|---|---|
+| `zigbee-panel-linux-private` | **Work here.** Only the owner can see it |
+| `zigbee-panel-linux` | Public copy. **Never change it by hand:** the next copy replaces it |
+
+What happens after a push to `main` of the private repo:
+
+1. It looks for private words in the files, the file names and the commit message. If it finds one, it stops and nothing becomes public.
+2. It copies the newest files to the public repo, without the old history. The folder `private/` and the file `mirror.yml` are never copied.
+3. If the build number is new, the public repo makes a release with the text from `CHANGELOG.md` and the program file.
+
+Remember:
+
+- The private words are in `private/words.txt`. Add new private names there.
+- Never write the owner's address, username, room names or device names in a file that is copied. Use the example names. Only "DTA" in the build line stays.
+- The check cannot read pictures. Look at every new screenshot yourself.
+- The copy uses the secret `PUBLIC_DEPLOY_KEY` in the private repo, and a deploy key in the public repo. If they are lost, make a new pair and replace both.
+- Never put `~/.config/zigbee-panel` in a repo.
+
+## 3. How to make a change
+
+1. Show the owner a picture first. Write code only after a yes.
+2. Make the change and run the tests (part 11).
+3. Update everything in the list below.
+4. Push to the private repo. Check that the public repo and the release are right.
+
+### With every new build, do all of these
+
+1. `VERSION`, `BUILT` and the number in the file name
+2. `README.md`: file name and number in "How to install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section
+3. `HANDOVER.md`: every section that changed, and the history
+4. `CHANGELOG.md`
+5. `README-FIRST.txt`: the build number
+6. The tests: add the new features, then run `unit.py` and `scenarios.sh all`
+7. GitHub: push to the private repo. The mirror and the release follow by themselves; check both. How to install is only in the README
+8. Previous builds are never deleted: move the last `.py` file to `older-builds/`, and keep every release
+
+Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
+
+## 4. What the owner likes
+
+- Show a picture first, in real size and one window per picture. Write code only after a yes.
+- Check the layout yourself before showing it: measure margins, columns, gaps and middles in every window.
+- "Bit" means a little: about 5 to 8 percent.
+- A new number in the file name for every build.
+- Green for on, dark for off, grey for what cannot be used. No "on/off" text on the setting buttons; switches keep it.
+- Smooth round edges, sharp text on whole pixels, a small bounce when something is chosen.
+- The clock large, slightly narrower than the font, with equal space around the date.
+- No confirmation or Cancel in the power menu or for purging; clicking elsewhere closes the menu.
+- Do not crop small photos. Words and buttons lie over the full-screen photo, so the screen does not jump.
+- No arrows in the news box, only the glow.
+- Titles: at most 3 lines in Snap, 2 in other windows.
+- The build line shows the full date, with two empty lines above it.
+- Short, plain English, without comparisons.
+
+## 5. The system
+
+One Python file with a Tkinter window. How to install, go back and remove it is in `README.md`.
 
 | | |
 |---|---|
@@ -15,22 +93,7 @@ A desktop window that shows and controls Zigbee2MQTT devices, with a big clock, 
 | Connection | An SSH tunnel from the panel to Mosquitto. Nothing on the other Pi was changed except one added SSH key |
 | Needs | `python3`, `python3-tk`, `openssh-client`; for photos also `python3-pil.imagetk` |
 
-## 2. Install, go back, remove
-
-Close the panel first.
-
-```bash
-python3 ~/Downloads/zigbee-panel-v17.py --install
-```
-
-It prints "Version 17 installed." The build is also shown at the bottom of the Settings window.
-
-- **Go back:** run the same command with an older numbered file, such as `zigbee-panel-v16.py`. Settings are kept.
-- **If photos are missing:** `sudo apt install -y python3-pil.imagetk`
-- **See error messages:** `python3 ~/.local/share/zigbee-panel/zigbee-panel.py` in a terminal.
-- **Remove:** delete `~/.local/share/zigbee-panel/`, `~/.config/zigbee-panel/` and the two `zigbee-panel.desktop` files (desktop and `~/.local/share/applications/`).
-
-## 3. Files on the Pi
+## 6. Files on the Pi
 
 | Place | Content |
 |---|---|
@@ -46,7 +109,7 @@ It prints "Version 17 installed." The build is also shown at the bottom of the S
 
 The password is typed once to add the key. It is never saved.
 
-## 4. Easy changes (top of the .py file)
+## 7. Easy changes (top of the .py file)
 
 | Name | Now | Meaning |
 |---|---|---|
@@ -63,7 +126,7 @@ The password is typed once to add the key. It is never saved.
 
 Device names are compared without looking at capitals, spaces or underscores.
 
-## 5. What it does
+## 8. What the panel does
 
 - **Cards:** always 2x3 in a normal window, 1x6 in Snap. Each has switches, readings, signal and Details.
 - **Setting buttons:** Default, Custom, Always top, Snap. Default and Snap exclude each other. With Snap *and* Always top on, other windows use only the rest of the screen. In normal windows they are always visible beside the clock. In Snap they appear over the upper half of the clock while the mouse is on it; nothing moves. The maximize button is removed.
@@ -80,42 +143,7 @@ Device names are compared without looking at capitals, spaces or underscores.
 - **After a restart or power loss** the stories in memory are gone. The panel then loads the newest ones again, which are often the same.
 - **Hide video stories:** off by default. A story counts as a video if its title ("Video: ...", "[Video]"), its link (`/video/`, 20.detik.com, YouTube, .mp4 ...) or the first media in its feed says so. Unmarked videos are not found. The panel never plays video.
 
-## 6. What the owner likes (keep to this)
-
-- Show a picture first, in real size and one window per picture. Write code only after a yes.
-- Check the layout yourself before showing it: measure margins, columns, gaps and middles in every window.
-- "Bit" means a little: about 5 to 8 percent.
-- A new number in the file name for every build.
-- Green for on, dark for off, grey for what cannot be used. No "on/off" text on the setting buttons; switches keep it.
-- Smooth round edges, sharp text on whole pixels, a small bounce when something is chosen.
-- The clock large, slightly narrower than the font, with equal space around the date.
-- No confirmation or Cancel in the power menu or for purging; clicking elsewhere closes the menu.
-- Do not crop small photos. Words and buttons lie over the full-screen photo, so the screen does not jump.
-- No arrows in the news box, only the glow.
-- Titles: at most 3 lines in Snap, 2 in other windows.
-- The build line shows the full date, with two empty lines above it.
-- Short, plain English, without comparisons.
-
-### Two repos
-
-- `zigbee-panel-linux-private` is where the work is done. `zigbee-panel-linux` is its public mirror: never change that one by hand, because the next mirror replaces it.
-- Every push to `main` of the private repo is mirrored automatically: only the newest files, without the history. A new build number also gets a release, with the text from `CHANGELOG.md`.
-- The mirror stops when it finds a private word. Still, never write the owner's address, username, room names or other private details in files that are mirrored. Use the example names. Only "DTA" in the build line stays. Pictures are not checked: look at them.
-
-### With every build, update all of these
-
-1. `VERSION`, `BUILT` and the number in the file name
-2. `README.md`: file name and number in "How to install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section
-3. `HANDOVER.md`: every section that changed, and the history
-4. `CHANGELOG.md`
-5. `README-FIRST.txt`: the build number
-6. The tests: add the new features, then run `unit.py` and `scenarios.sh all`
-7. GitHub: push to the private repo. The mirror and the release follow by themselves; check both. How to install is only in the README
-8. Previous builds are never deleted: move the last `.py` file to `older-builds/`, and keep every release
-
-Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
-
-## 7. How the code is built
+## 9. How the code is built
 
 Top to bottom in the file:
 
@@ -150,7 +178,15 @@ Rules that prevent old mistakes:
 - `xset` output must not reach the panel's message bar.
 - Icons are PNG text (base64) inside the file. Those lines are long on purpose.
 
-## 8. News sites: what was found
+## 10. Open points and limits
+
+- **Tempo shows no photos.** Cause unknown: its feed could not be opened while building. Next step: on the Pi, run `curl -sL https://rss.tempo.co/nasional | head -60` and give the result to Claude.
+- Live video was discussed and not built. The feeds mostly give photos only; it would need a player such as `mpv`.
+- Motor start and stop are seen when the socket reports, so times can be off by one report.
+- The motor total starting again at midnight was not tested by waiting for midnight.
+- Real video stories have not been checked.
+
+### News sites: what was found
 
 - **Kompas:** no feed with photos. Titles come through Google News, which gives no photo or text. Its rules forbid automated copying without written permission, so its pages are not read.
 - **Reddit:** closed its public feeds in November 2026.
@@ -158,15 +194,7 @@ Rules that prevent old mistakes:
 - **9GAG:** through 9gagrss.com, which is not official and may stop.
 - **Lemmy:** works for any community; type for example `lemmy cats`.
 
-## 9. Open points and limits
-
-- **Tempo shows no photos.** Cause unknown: its feed could not be opened while building. Next step: on the Pi, run `curl -sL https://rss.tempo.co/nasional | head -60` and give the result to Claude.
-- Live video was discussed and not built. The feeds mostly give photos only; it would need a player such as `mpv`.
-- Motor start and stop are seen when the socket reports, so times can be off by one report.
-- The motor total starting again at midnight was not tested by waiting for midnight.
-- Everything was tested with pretend devices, feeds and photos, not on the real Pi. Real pump readings and real video stories have not been checked.
-
-## 10. Tests
+## 11. Tests
 
 On a computer with a normal Linux, not needed for daily use:
 
@@ -179,7 +207,7 @@ bash scenarios.sh all       # pretend screen; pictures go to /tmp/shots
 
 One scenario: `window`, `news`, `view`, `motor`, `broken`, `videos`, `menu`, `hover`, `opened`, `shown`, `delete`, `nophoto`, `small`, `pump`, `night`, `purge`, `offline`, `many`, `plain` (without Pillow) or `switch`. Look at the pictures afterwards: the scenarios do not judge them. They use pretend shutdown commands and a pretend home folder (`/tmp/h`), but clear the panel's stored stories, so run them somewhere other than the Pi. `motor` and `broken` log one error on purpose. The clicks use fixed places: if the layout changes, change the numbers too.
 
-## 11. History
+## 12. History
 
 | Build | Main change |
 |---|---|
