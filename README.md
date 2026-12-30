@@ -47,8 +47,6 @@ Current build: **17** (30 December 2026) · [Download](https://github.com/patnik
 |---|---|
 | Raspberry Pi with a desktop | Runs the panel |
 | Screen, 1920x1080 | The panel was made and tested for this size |
-| Mouse | Some buttons appear only when the mouse is over them |
-| Keyboard | Only for the first login and for adding news sites |
 | Second Raspberry Pi | Runs Zigbee2MQTT and Mosquitto. It needs no screen |
 | Zigbee USB adapter | Plugged into the second Pi, to talk to the devices. See the [supported adapters](https://www.zigbee2mqtt.io/guide/adapters/) |
 | Zigbee switches and sockets | The things you control. See the [supported devices](https://www.zigbee2mqtt.io/supported-devices/) |
@@ -62,14 +60,14 @@ Using one Pi for everything has not been tested.
 
 **On the Pi with the screen**
 
-| Software | Version | What it is for |
-|---|---|---|
-| DietPi, or another Debian system | Debian 11 or newer | The system |
-| XFCE with xfwm4 | tested with 4.18 | The desktop and its windows |
-| Python | 3.9 or newer, tested with 3.12 | Runs the panel |
-| Tk (`python3-tk`) | 8.6 | Draws the window |
-| Pillow (`python3-pil.imagetk`) | tested with 10.2 | Photos and smooth edges |
-| OpenSSH client | 8.4 or newer | The connection to the second Pi |
+| Software | Needed | Used now | What it is for |
+|---|---|---|---|
+| DietPi, or another Debian system | Debian 11 or newer | Debian 13.8, 64-bit | The system |
+| XFCE with xfwm4 | 4.18 or newer | 4.20 | The desktop and its windows |
+| Python | 3.9 or newer | 3.13 | Runs the panel |
+| Tk (`python3-tk`) | 8.6 | 8.6 | Draws the window |
+| Pillow (`python3-pil.imagetk`) | 10.2 or newer | 11.1 | Photos and smooth edges |
+| OpenSSH client | 8.4 or newer | 10.0 | The connection to the second Pi |
 
 Step 1 below installs Python, Tk, Pillow and OpenSSH.
 
@@ -83,7 +81,7 @@ Step 1 below installs Python, Tk, Pillow and OpenSSH.
 
 Zigbee2MQTT and Mosquitto must already work. Mosquitto must accept connections from that Pi itself without a password.
 
-"Or newer" is what the program needs. "Tested with" is what the tests ran on.
+"Used now" is what runs on the Pi of the owner. Older versions than that were not all tested.
 
 ## How to install
 
