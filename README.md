@@ -41,8 +41,27 @@ Current build: **17** (30 December 2026) · [Download](https://github.com/patnik
 
 ## What you need
 
-- **A Raspberry Pi with a screen.** The panel runs here. It was made for DietPi with the XFCE desktop and a 1920x1080 screen.
-- **A Pi that runs Zigbee2MQTT and Mosquitto.** The panel must be able to log in to it with SSH. Mosquitto must accept connections from that Pi itself without a password.
+### Hardware
+
+| Part | What it is for |
+|---|---|
+| Raspberry Pi with a desktop | Runs the panel |
+| Screen, 1920x1080 | The panel was made and tested for this size |
+| Mouse | Some buttons appear only when the mouse is over them |
+| Keyboard | Only for the first login and for adding news sites |
+| Second Raspberry Pi | Runs Zigbee2MQTT and Mosquitto. It needs no screen |
+| Zigbee USB adapter | Plugged into the second Pi, to talk to the devices. See the [supported adapters](https://www.zigbee2mqtt.io/guide/adapters/) |
+| Zigbee switches and sockets | The things you control. See the [supported devices](https://www.zigbee2mqtt.io/supported-devices/) |
+| Home network | Connects the two Pis. The news box also needs internet |
+
+**For the pump:** use a Zigbee socket that measures current (ampere), and check that it is strong enough for your pump. Without this measurement, the panel cannot see if the pump is running.
+
+Using one Pi for everything has not been tested.
+
+### Software
+
+- **On the Pi with the screen:** DietPi with the XFCE desktop. The packages are in step 1 below.
+- **On the second Pi:** Zigbee2MQTT and Mosquitto, already working, and SSH login turned on. Mosquitto must accept connections from that Pi itself without a password.
 
 ## How to install
 
