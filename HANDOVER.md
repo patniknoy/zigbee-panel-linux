@@ -9,6 +9,7 @@ They are for the owner, and for whoever changes the panel next (a person or Clau
 **Done**
 
 - Build 17 is finished, tested on a pretend screen, and released.
+- Builds 14 to 17 are on the public Releases page. Builds 14 to 16 there have example names; the originals with the real names stay in the private repo.
 - The private repo is the working place. The public repo follows it by itself.
 - The panel runs on the owner's Pi in Snap. The card order, bathroom timer, pump icon, pump times and power readings show there.
 
@@ -17,7 +18,6 @@ They are for the owner, and for whoever changes the panel next (a person or Clau
 - Which build is on the Pi: look at the bottom of the Settings window. It must say build 17.
 - The orange pump warning with the real pump.
 - Night mode on the real screen.
-- The automatic release. It runs for the first time with build 18.
 
 **To do later, if the owner wants**
 
@@ -36,7 +36,7 @@ What happens after a push to `main` of the private repo:
 
 1. It looks for private words in the files, the file names and the commit message. If it finds one, it stops and nothing becomes public.
 2. It copies the newest files to the public repo, without the old history. The folder `private/` and the file `mirror.yml` are never copied.
-3. If the build number is new, the public repo makes a release with the text from `CHANGELOG.md` and the program file.
+3. For each build that has no release yet, the public repo makes a release with the text from `CHANGELOG.md` and the program file.
 
 Remember:
 
