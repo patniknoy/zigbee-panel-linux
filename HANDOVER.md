@@ -1,6 +1,6 @@
 # Zigbee Panel: handover
 
-Build 18, final. These notes were updated on Thursday, 31 December 2026.
+Build 19, final. These notes were updated on Thursday, 31 December 2026.
 
 They are for the owner, and for whoever changes the panel next (a person or Claude). Read parts 1 to 3 first.
 
@@ -8,15 +8,15 @@ They are for the owner, and for whoever changes the panel next (a person or Clau
 
 **Done**
 
-- Build 18 is the final build: finished, tested on a pretend screen, and released.
-- Builds 14 to 18 are on the public Releases page. Builds 14 to 16 there have example names; the originals with the real names stay in the private repo.
+- Build 19 is the final build: finished, tested on a pretend screen, and released.
+- Builds 14 to 19 are on the public Releases page. Builds 14 to 16 there have example names; the originals with the real names stay in the private repo.
 - The README is short and complete: features, hardware, software versions, install, use, problems, all screenshots, work time.
 - The private repo is the working place. The public repo follows it by itself.
 - The panel runs on the owner's Pi in Snap. The card order, bathroom timer, pump icon, pump times and power readings show there.
 
 **Still to check**
 
-- Which build is on the Pi: look at the bottom of the Settings window. It must say build 18.
+- Which build is on the Pi: look at the bottom of the Settings window. It must say build 19.
 - The orange pump warning with the real pump.
 - Night mode on the real screen.
 
@@ -59,7 +59,7 @@ Remember:
 1. `VERSION`, `BUILT` and the number in the file name
 2. `README.md`: file name and number in "Install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section.
 3. `HANDOVER.md`: every section that changed, and the history
-4. `CHANGELOG.md`. The word after the number in the heading, such as `## Build 18 final (date)`, also comes in the release title
+4. `CHANGELOG.md`. The word after the number in the heading, such as `## Build 19 final (date)`, also comes in the release title. Only one heading may have "final"
 5. `README-FIRST.txt`: the build number
 6. Work time: add a line to part 13, and update the total in `README.md`
 7. The tests: add the new features, then run `unit.py` and `scenarios.sh all`
@@ -70,7 +70,9 @@ Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
 
 ## 4. What the owner likes
 
-- Show a picture first, in real size and one window per picture. Write code only after a yes.
+- Explain every change and every option with a screenshot and a short description, always. Do not wait to be asked.
+- Write code only when the owner says so ("code", "build"). Choosing an option is not yet a yes to code.
+- Only one build is "final". When the owner says "final build", the new one gets the word and the one before loses it: change its heading in `CHANGELOG.md` and its line in the history. The release titles follow by themselves.
 - Check the layout yourself before showing it: measure margins, columns, gaps and middles in every window.
 - "Bit" means a little: about 5 to 8 percent.
 - A new number in the file name for every build.
@@ -120,7 +122,7 @@ The password is typed once to add the key. It is never saved.
 
 | Name | Now | Meaning |
 |---|---|---|
-| `VERSION`, `BUILT` | 18, date | shown in Settings: change both for each new build |
+| `VERSION`, `BUILT` | 19, date | shown in Settings: change both for each new build |
 | `ORDER`, `TIMERS`, `MOTORS`, `LABEL` | examples | the owner's real names are in `home.json`, never in the program |
 | `SIZE` | 1180 x 850 | Default window |
 | `SNAP_WIDTH` | 275 | Snap (1x6) width |
@@ -143,7 +145,9 @@ Device names are compared without looking at capitals, spaces or underscores.
 - **Night mode:** Off (at first), 20 - 06, 21 - 06, 22 - 06 or Always. Darker background, softer clock, text, buttons and photos. The title bar belongs to XFCE and stays light.
 - **Grey:** whatever has no effect or cannot be used now is grey: switches without a connection or of an offline device, Custom without a saved size, Read means with Keep, bins of empty sites, news settings without sites, the arrows of the full view with one story. An offline device can still be tried: its switch only looks grey.
 - **News box:** photo with the title on top; the left and right edges glow on hover and turn the page; Settings appears on hover; clicking the site name shows one site only. Without a photo, or if it does not load: a larger title and body text from the top (at most 3 lines, 8 in Snap).
-- **Full-screen photo:** previous, next, Text (up to 3 lines of body text), Open site, Close. Clicking the title or Open site closes the view first, then opens the website.
+- **Play and pause:** a round button, seen only while the mouse is on the news. It shows the status, not what a click will do: green play while it runs, grey pause while it stands still. Always exactly in the middle of the last box (in Snap there is one box), 22.5 % of its shorter side, with or without text. While paused, new stories are placed around the ones in the box (`around`). Not saved: after a restart the news runs.
+- **Full screen runs by itself** after a click on Pause/Play in the top bar, with the time of "Show each story for". It always opens standing still. No button in the middle there.
+- **Full-screen photo:** previous, Pause/Play, next, Text (up to 3 lines of body text), Open site, Close. Clicking the title or Open site closes the view first, then opens the website.
 - **Settings window:** sites with the last sync and the story counter, a bin for each site, Purge all, add a site, the news settings as bars, Night mode, Pump warning, build number.
 - **Last sync:** date and time of the last good answer of each site, on or off; "never" if there was none. A failed try does not change it.
 - **Story counter:** the stories in memory of each site that is on, also the hidden ones. "All sites" is the sum of the numbers on the screen.
@@ -215,7 +219,7 @@ python3 unit.py             # logic
 bash scenarios.sh all       # pretend screen; pictures go to /tmp/shots
 ```
 
-One scenario: `window`, `news`, `view`, `motor`, `broken`, `videos`, `menu`, `hover`, `opened`, `shown`, `delete`, `nophoto`, `small`, `pump`, `night`, `purge`, `offline`, `many`, `plain` (without Pillow), `switch` or `sync`. Look at the pictures afterwards: the scenarios do not judge them. They use pretend shutdown commands and a pretend home folder (`/tmp/h`), but clear the panel's stored stories, so run them somewhere other than the Pi. `motor` and `broken` log one error on purpose. The clicks use fixed places: if the layout changes, change the numbers too.
+One scenario: `window`, `news`, `view`, `motor`, `broken`, `videos`, `menu`, `hover`, `opened`, `shown`, `delete`, `nophoto`, `small`, `pump`, `night`, `purge`, `offline`, `many`, `plain` (without Pillow), `switch`, `sync` or `pause`. Look at the pictures afterwards: the scenarios do not judge them. They use pretend shutdown commands and a pretend home folder (`/tmp/h`), but clear the panel's stored stories, so run them somewhere other than the Pi. `motor` and `broken` log one error on purpose. The clicks use fixed places: if the layout changes, change the numbers too.
 
 ## 12. History
 
@@ -233,7 +237,8 @@ One scenario: `window`, `news`, `view`, `motor`, `broken`, `videos`, `menu`, `ho
 | 15 | larger clock, setting buttons on hover, Hide read stories, larger text for stories without a photo |
 | 16 | Settings window with bars, night mode, pump warning, Keep/Hide/Delete, bins and Purge all, grey rule, smooth shapes, bounce |
 | 17 | the owner's own names moved to `home.json`; examples in the program |
-| 18 final | story counter and last sync for each news site, grey text for sites that are off, X with a question, wider Settings window |
+| 18 | story counter and last sync for each news site, grey text for sites that are off, X with a question, wider Settings window |
+| 19 final | play and pause button for the news, full screen that runs by itself |
 
 Details of the newer builds are in `CHANGELOG.md`.
 
@@ -248,9 +253,10 @@ Track the time from now on. For each work session, write the date, the start (fi
 | before 30 December 2026, 20:05 | not recorded | not recorded | Builds 1 to 14 |
 | 30 December 2026 | 20:05 - 23:20 | 3 h 15 min | Builds 15 to 17, tests, both repos, releases, README |
 | 31 December 2026 | 07:13 - 07:20 | 7 min | Work time, these notes |
-| 31 December 2026 | 09:20 - 09:45 | 25 min | Build 18 final: story counter, last sync, X with a question |
+| 31 December 2026 | 09:20 - 09:45 | 25 min | Build 18: story counter, last sync, X with a question |
+| 31 December 2026 | 10:25 - 11:08 | 43 min | Build 19 final: play and pause, full screen runs by itself |
 
-**Recorded total: 3 h 47 min**, without builds 1 to 14.
+**Recorded total: 4 h 30 min**, without builds 1 to 14.
 
 ## 14. Notes for the next Claude chat
 

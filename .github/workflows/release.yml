@@ -22,3 +22,10 @@ jobs:
           if [ "$build" -lt 17 ]; then echo "The device names in this file are examples." >> notes.md; fi
           word=$(sed -nE "s/^## Build $build ([a-z]+) \\(.*/ \\1/p" CHANGELOG.md)      # such as "final"
           gh release create "$TAG" "$file" --verify-tag --latest=$latest --title "Zigbee Panel build $build$word" --notes-file notes.md
+          # Only one release may be called final: the older ones lose the word.
+          if [ "$word" = " final" ]; then
+            gh release list --limit 200 --json tagName,name --jq '.[] | select(.name | endswith(" final")) | [.tagName, .name] | @tsv' |
+            while IFS=$'\t' read -r tag name; do
+              if [ "$tag" != "$TAG" ]; then gh release edit "$tag" --title "${name% final}"; fi
+            done
+          fi

@@ -2,7 +2,7 @@
 # bash scenarios.sh NAME   (all pictures go to /tmp/shots). Look at the pictures afterwards.
 cd "$(dirname "$0")"
 ALL='["Detik","Kompas","9GAG","Lemmy Memes"]'
-if [ "$1" = all ]; then for t in window news view motor broken videos menu hover opened shown delete nophoto small pump night purge offline many plain switch; do echo "=== $t"; timeout 100 bash "$0" $t; sleep 1; done; exit; fi
+if [ "$1" = all ]; then for t in window news view motor broken videos menu hover opened shown delete nophoto small pump night purge offline many plain switch sync pause; do echo "=== $t"; timeout 100 bash "$0" $t; sleep 1; done; exit; fi
 . ./screen.sh
 settings "{\"minutes\":15,\"seconds\":10,\"layout\":\"auto\",\"on\":$ALL}"; panel
 snap(){ click 1115 77; at 137 400; sleep 1; }
@@ -44,6 +44,12 @@ purge)  click 1120 695; pos 301 172; shot purge1; pos 1163 262; shot purge2; cat
 offline) touch /tmp/evil; sleep 1; shot offline1; touch /tmp/down; sleep 1.5; click 335 227; shot offline2; touch /tmp/up; sleep 1.5; shot offline3 ;;
 many)   C=; O='"Kompas"'; for i in 1 2 3 4 5 6 7 8; do C="$C,{\"name\":\"My long site name $i\",\"site\":\"s$i.id\",\"urls\":[\"https://x/c/cats?$i\"]}"; O="$O,\"My long site name $i\""; done
         settings "{\"on\":[$O],\"custom\":[${C#,}]}"; panel; at 137 500; click 1120 695; shot many1; settings '{"on":[]}'; panel; click 260 695; shot many2 ;;
+pause)  settings '{"seconds":5,"on":["Detik"]}'; snap; panel; at 100 800; xdotool mousemove_relative 3 3; sleep .5; shot pause1; click 137 860; shot pause2
+        at 137 300; sleep 12; at 100 800; xdotool mousemove_relative 3 3; sleep .5; shot pause3; click 137 860; at 137 300; sleep 7; shot pause4
+        click 100 780; sleep 1; shot pause5; sleep 7; shot pause6; xdotool mousemove 1221 33 click 1; sleep .5; shot pause7; sleep 6; shot pause8
+        xdotool click 1; sleep 7; shot pause9; xdotool key Escape; sleep .5
+        settings '{"seconds":5,"on":["Antara","Detik","9GAG"]}'; click 1115 77; echo '{}' > $N/window.json; panel; at 110 760; xdotool mousemove_relative 3 3; sleep .5; shot pause10; click 1028 756; shot pause11
+        settings '{"seconds":5,"on":["9GAG"]}'; panel; at 110 760; xdotool mousemove_relative 3 3; sleep .5; shot pause12 ;;
 sync)   C='{"name":"Lemmy cats","site":"lemmy.world","urls":["https://x/c/cats?1"]},{"name":"liputan6.com","site":"liputan6.com","urls":["https://x/c/cats?2"]}'
         mkdir -p $N; echo "{\"Kompas\":$(($(date +%s)-90000)),\"Tempo\":1700000000}" > $N/sync.json
         settings "{\"on\":[\"Antara\",\"Detik\",\"NASA\",\"9GAG\",\"Lemmy cats\",\"liputan6.com\"],\"custom\":[$C]}"; panel; at 137 500; click 1120 695; pos 361 52; shot sync1

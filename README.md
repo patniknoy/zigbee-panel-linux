@@ -2,11 +2,17 @@
 
 Control your Zigbee devices from a Raspberry Pi desktop. With a big clock, pump warning and news.
 
-**Build 18, final** · [Download](https://github.com/patniknoy/zigbee-panel-linux/releases/latest) · [Change log](CHANGELOG.md)
+**Build 19, final** · [Download](https://github.com/patniknoy/zigbee-panel-linux/releases/latest) · [Change log](CHANGELOG.md)
 
 <p align="center">
 <img src="screenshots/snap-with-other-window.png" width="49%" alt="Snap next to another window">
 <img src="screenshots/full-screen.png" width="49%" alt="Full-screen photo">
+</p>
+
+<p align="center">
+<img src="screenshots/news-running.png" width="24%" alt="News running">
+<img src="screenshots/news-stopped.png" width="24%" alt="News standing still">
+<img src="screenshots/full-screen-running.png" width="49%" alt="Full screen running by itself">
 </p>
 
 <p align="center">
@@ -76,12 +82,12 @@ On the Pi with the screen:
    sudo apt install -y python3 python3-tk openssh-client python3-pil.imagetk
    ```
 
-2. Download `zigbee-panel-v18.py` from [Releases](https://github.com/patniknoy/zigbee-panel-linux/releases/latest).
+2. Download `zigbee-panel-v19.py` from [Releases](https://github.com/patniknoy/zigbee-panel-linux/releases/latest).
 
 3. Close the panel if it is open. Then run, without `sudo`:
 
    ```bash
-   python3 ~/Downloads/zigbee-panel-v18.py --install
+   python3 ~/Downloads/zigbee-panel-v19.py --install
    ```
 
 4. Double-click **Zigbee Panel** on the desktop.
@@ -102,6 +108,8 @@ On the Pi with the screen:
 - **Snap buttons:** move the mouse over the clock.
 - **Keep other windows beside the panel:** turn on **Snap** and **Always top**.
 - **News:** click the left or right edge to change the story. Click the story for full screen.
+- **Stop the news:** move the mouse over the news and click the round button. Green play means it runs, grey pause means it stands still.
+- **Full screen:** click **Pause** in the top bar, and it changes to green **Play**: the stories now run by themselves. Click again to stop.
 - **Settings:** move the mouse over the news, then click **Settings**.
 - **Grey** means it cannot be used now.
 
@@ -193,16 +201,26 @@ With your own sites. X asks before it removes one:
 
 ![Device details](screenshots/details.png)
 
+### Stop and run the news
+
+| Running | Standing still |
+|---|---|
+| ![Green play button](screenshots/news-running.png) | ![Grey pause button](screenshots/news-stopped.png) |
+
 ### Full-screen photo
 
-![Full-screen photo](screenshots/full-screen.png)
+![Full-screen photo, standing still](screenshots/full-screen.png)
+
+Running by itself:
+
+![Full-screen photo, running](screenshots/full-screen-running.png)
 
 ## Work time
 
 | Work | Time |
 |---|---|
 | Builds 1 to 14 | not recorded |
-| Builds 15 to 18, tests, GitHub and documents | 3 h 47 min |
+| Builds 15 to 19, tests, GitHub and documents | 4 h 30 min |
 
 ## More
 

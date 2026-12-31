@@ -91,6 +91,9 @@ for bad in ('{"x":','[1]','null','','{"a":"b","c":true,"d":-1,"e":1e99}'):
     open(z.SYNC,"w").write(bad); assert z.News(q).synced=={},bad
 d=T.mktime((2026,12,31,9,5,0,0,0,-1)); real=T.time; z.time.time=lambda: d+60
 assert z.sync_time(d)=="31 Dec 09:05" and z.sync_time(None)=="never" and z.sync_time(d-400*86400).endswith(" 2025"); z.time.time=real
+# paused: the stories in the box stay next to each other, whatever comes in
+L=lambda s: [{"link":x} for x in s]; J=lambda d: "".join(h["link"] for h in d)
+assert J(z.around(L("nabxcyd"),["a","b","c","d"]))=="nabcdxy" and J(z.around(L("xyz"),["a"]))=="xyz" and J(z.around(L("ba"),["a","b","q"]))=="ab"
 # night hours
 N=z.is_night
 assert not N("off",23) and N("always",12) and N("21",21) and N("21",2) and not N("21",6) and not N("21",20) and N("20",20)

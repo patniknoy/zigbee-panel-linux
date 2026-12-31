@@ -1,6 +1,21 @@
 # Change log
 
-## Build 18 final (31 December 2026)
+## Build 19 final (31 December 2026)
+
+### New
+
+- **Stop and run the news.** Move the mouse over the news: a round button shows what the news does now. Green play: it runs. Grey pause: it stands still. Click it to change.
+- In Snap, the button is in the middle of the news box. In other windows, it is in the middle of the last box at the right, and it works for all boxes.
+- While the news stands still, the same story stays, also when new stories come in. The left and right edges still change the story. After you close and open the panel, the news runs again.
+- **Full screen can run by itself.** The top bar has a new button. Grey Pause: it stands still, as when it opens. Green Play: the next story comes after the time of "Show each story for".
+
+### Good to know
+
+- The button is darker grey when there is nothing to turn, for example with one story.
+- In full screen, each story that comes by counts as opened, as with the arrows. This matters only when "Read stories" is Hide or Delete.
+- Your settings are kept. Tested on a pretend screen, not on the real Pi.
+
+## Build 18 (31 December 2026)
 
 ### New
 
