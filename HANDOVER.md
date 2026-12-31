@@ -1,6 +1,6 @@
 # Zigbee Panel: handover
 
-Build 17. These notes were updated on Wednesday, 30 December 2026.
+Build 17. These notes were updated on Thursday, 31 December 2026.
 
 They are for the owner, and for whoever changes the panel next (a person or Claude). Read parts 1 to 3 first.
 
@@ -10,6 +10,7 @@ They are for the owner, and for whoever changes the panel next (a person or Clau
 
 - Build 17 is finished, tested on a pretend screen, and released.
 - Builds 14 to 17 are on the public Releases page. Builds 14 to 16 there have example names; the originals with the real names stay in the private repo.
+- The README is short and complete: features, hardware, software versions, install, use, problems, all screenshots, work time.
 - The private repo is the working place. The public repo follows it by itself.
 - The panel runs on the owner's Pi in Snap. The card order, bathroom timer, pump icon, pump times and power readings show there.
 
@@ -56,13 +57,14 @@ Remember:
 ### With every new build, do all of these
 
 1. `VERSION`, `BUILT` and the number in the file name
-2. `README.md`: file name and number in "Install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section. Add the work time to "Work time"
+2. `README.md`: file name and number in "Install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section.
 3. `HANDOVER.md`: every section that changed, and the history
 4. `CHANGELOG.md`
 5. `README-FIRST.txt`: the build number
-6. The tests: add the new features, then run `unit.py` and `scenarios.sh all`
-7. GitHub: push to the private repo. The mirror and the release follow by themselves; check both. How to install is only in the README
-8. Previous builds are never deleted: move the last `.py` file to `older-builds/`, and keep every release
+6. Work time: add a line to part 13, and update the total in `README.md`
+7. The tests: add the new features, then run `unit.py` and `scenarios.sh all`
+8. GitHub: push to the private repo. The mirror and the release follow by themselves; check both. How to install is only in the README
+9. Previous builds are never deleted: move the last `.py` file to `older-builds/`, and keep every release
 
 Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
 
@@ -80,6 +82,8 @@ Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
 - No arrows in the news box, only the glow.
 - Titles: at most 3 lines in Snap, 2 in other windows.
 - The build line shows the full date, with two empty lines above it.
+- Everything that matters later is written in these notes.
+- When asked for these notes as a download, the file name ends with the date: `Zigbee-Panel-HANDOVER-yyyymmdd.md`.
 - Short, plain English, without comparisons. Keep the README short: simple words, no long sentences.
 
 ## 5. The system
@@ -227,3 +231,28 @@ One scenario: `window`, `news`, `view`, `motor`, `broken`, `videos`, `menu`, `ho
 Details of the newer builds are in `CHANGELOG.md`.
 
 Builds 3-10 are summarised from memory of the work; the exact build of a small change may differ.
+
+## 13. Work time
+
+Track the time from now on. For each work session, write the date, the start (first message or commit), the end (last commit) and what was done. Times are Jakarta time. Short breaks are included. Never guess: write "not recorded" when the time is not known.
+
+| Date | Time | Duration | Work |
+|---|---|---|---|
+| before 30 December 2026, 20:05 | not recorded | not recorded | Builds 1 to 14 |
+| 30 December 2026 | 20:05 - 23:20 | 3 h 15 min | Builds 15 to 17, tests, both repos, releases, README |
+| 31 December 2026 | 07:13 - 07:20 | 7 min | Work time, these notes |
+
+**Recorded total: 3 h 22 min**, without builds 1 to 14.
+
+## 14. Notes for the next Claude chat
+
+- Start by reading these notes, then clone `zigbee-panel-linux-private`. Never push to the public repo.
+- The session may not be allowed to change GitHub settings. The owner does that, or it is done in his browser after he agrees.
+- Keys and passwords: the owner enters them himself. Never ask for them in the chat.
+- The tests need a Python with Tk. If `python3` has none, try `/usr/bin/python3.12`. All scenarios together take about 6 minutes.
+- After a push, wait about 30 seconds. Then compare the public repo with the private one, and look at the Releases page for a new build.
+- `bash private/mirror.sh --check` looks for private words before a push.
+- The originals of builds 14 and 16, with the real names, are in the history and the release `v16` of the private repo. The original of build 15 is in neither repo.
+- The owner's real device names are only in `home.json` on his Pi. His screenshots show them: never put those pictures in a repo.
+
+**Software on the owner's Pi with the screen** (30 December 2026): Debian 13.8 64-bit, Python 3.13.5, OpenSSH 10.0, Pillow 11.1, xfwm4 4.20. The versions on the second Pi are not known.
