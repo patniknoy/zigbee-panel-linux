@@ -202,7 +202,7 @@ With your own sites. X asks before it removes one:
 | Work | Time |
 |---|---|
 | Builds 1 to 14 | not recorded |
-| Builds 15 to 18, tests, GitHub and documents | 3 h 50 min |
+| Builds 15 to 18, tests, GitHub and documents | 3 h 47 min |
 
 ## More
 

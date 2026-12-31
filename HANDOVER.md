@@ -248,9 +248,9 @@ Track the time from now on. For each work session, write the date, the start (fi
 | before 30 December 2026, 20:05 | not recorded | not recorded | Builds 1 to 14 |
 | 30 December 2026 | 20:05 - 23:20 | 3 h 15 min | Builds 15 to 17, tests, both repos, releases, README |
 | 31 December 2026 | 07:13 - 07:20 | 7 min | Work time, these notes |
-| 31 December 2026 | 09:20 - 09:48 | 28 min | Build 18 final: story counter, last sync, X with a question |
+| 31 December 2026 | 09:20 - 09:45 | 25 min | Build 18 final: story counter, last sync, X with a question |
 
-**Recorded total: 3 h 50 min**, without builds 1 to 14.
+**Recorded total: 3 h 47 min**, without builds 1 to 14.
 
 ## 14. Notes for the next Claude chat
 
