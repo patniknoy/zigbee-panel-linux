@@ -1,4 +1,4 @@
-ZIGBEE PANEL - DTA build 17, Wednesday, 30 December 2026
+ZIGBEE PANEL - DTA build 18 final, Thursday, 31 December 2026
 
 To use the panel, read README.md.
 

@@ -2,7 +2,7 @@
 
 Control your Zigbee devices from a Raspberry Pi desktop. With a big clock, pump warning and news.
 
-**Build 17** · [Download](https://github.com/patniknoy/zigbee-panel-linux/releases/latest) · [Change log](CHANGELOG.md)
+**Build 18, final** · [Download](https://github.com/patniknoy/zigbee-panel-linux/releases/latest) · [Change log](CHANGELOG.md)
 
 <p align="center">
 <img src="screenshots/snap-with-other-window.png" width="49%" alt="Snap next to another window">
@@ -17,13 +17,17 @@ Control your Zigbee devices from a Raspberry Pi desktop. With a big clock, pump 
 </p>
 
 <p align="center">
-<img src="screenshots/snap.png" width="8%" alt="Snap">
-<img src="screenshots/snap-settings.png" width="8%" alt="Snap with the setting buttons">
-<img src="screenshots/snap-power-menu.png" width="8%" alt="Snap with the power menu">
-<img src="screenshots/snap-pump-warning.png" width="8%" alt="Snap with a pump warning">
-<img src="screenshots/snap-night.png" width="8%" alt="Snap at night">
-<img src="screenshots/settings.png" width="29%" alt="Settings">
-<img src="screenshots/details.png" width="25%" alt="Details of a device">
+<img src="screenshots/snap.png" width="10%" alt="Snap">
+<img src="screenshots/snap-settings.png" width="10%" alt="Snap with the setting buttons">
+<img src="screenshots/snap-power-menu.png" width="10%" alt="Snap with the power menu">
+<img src="screenshots/snap-pump-warning.png" width="10%" alt="Snap with a pump warning">
+<img src="screenshots/snap-night.png" width="10%" alt="Snap at night">
+<img src="screenshots/details.png" width="29%" alt="Details of a device">
+</p>
+
+<p align="center">
+<img src="screenshots/settings.png" width="49%" alt="Settings">
+<img src="screenshots/settings-remove.png" width="49%" alt="Settings, question before a site is removed">
 </p>
 
 *Devices and stories in the pictures are not real.*
@@ -33,7 +37,7 @@ Control your Zigbee devices from a Raspberry Pi desktop. With a big clock, pump 
 - **Devices:** switches, power readings and signal
 - **Pump:** running time, and an orange warning if it runs too long
 - **Clock:** click it to power off, reboot, log out or turn off the screen
-- **News:** stories and photos from sites you choose
+- **News:** stories and photos from sites you choose, with a story counter and the last sync time
 - **Night mode:** darker colours at night
 - **Snap:** a narrow strip beside your other windows
 
@@ -72,12 +76,12 @@ On the Pi with the screen:
    sudo apt install -y python3 python3-tk openssh-client python3-pil.imagetk
    ```
 
-2. Download `zigbee-panel-v17.py` from [Releases](https://github.com/patniknoy/zigbee-panel-linux/releases/latest).
+2. Download `zigbee-panel-v18.py` from [Releases](https://github.com/patniknoy/zigbee-panel-linux/releases/latest).
 
 3. Close the panel if it is open. Then run, without `sudo`:
 
    ```bash
-   python3 ~/Downloads/zigbee-panel-v17.py --install
+   python3 ~/Downloads/zigbee-panel-v18.py --install
    ```
 
 4. Double-click **Zigbee Panel** on the desktop.
@@ -103,6 +107,9 @@ On the Pi with the screen:
 
 | Setting | Meaning |
 |---|---|
+| Last sync | When the site last sent its stories |
+| Stories | How many stories a site has now. Only sites that are on are counted |
+| X | Removes a site that you added. It asks first |
 | Bin, Purge all | Remove the stories of one site or all sites, at once |
 | Read stories | Keep, hide or delete them |
 | Read means | You opened the story, or it was shown once |
@@ -178,6 +185,10 @@ Use the names from Zigbee2MQTT. Then open the panel again.
 
 ![Settings](screenshots/settings.png)
 
+With your own sites. X asks before it removes one:
+
+![Question before a site is removed](screenshots/settings-remove.png)
+
 ### Device details
 
 ![Device details](screenshots/details.png)
@@ -191,7 +202,7 @@ Use the names from Zigbee2MQTT. Then open the panel again.
 | Work | Time |
 |---|---|
 | Builds 1 to 14 | not recorded |
-| Builds 15 to 17, tests, GitHub and documents | 3 h 22 min |
+| Builds 15 to 18, tests, GitHub and documents | 3 h 50 min |
 
 ## More
 

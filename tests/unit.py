@@ -79,6 +79,18 @@ g.asked.clear(); g.check(); assert sorted(h["link"] for h in q.get()[1])==["B0",
 data["A"]=4; g.asked.clear(); g.check(); assert [h["link"] for h in q.get()[1] if h["by"]=="A"]==["A3"]
 g.purge(None); g.check(); assert q.get()[1]==[] and not g.stored()
 t=z.News(q); assert len(t.gone)==7                                                         # also after a restart
+# last sync: only a good answer counts; kept after a restart; damaged files do no harm
+import time as T
+data.clear(); data.update(A=2,B=0); g.synced.clear(); g.asked.clear(); g.check()
+assert abs(g.synced["A"]-T.time())<5 and "B" not in g.synced
+g.synced["A"]=5; g.asked.clear(); data["A"]=0; g.check(); assert g.synced["A"]==5 and g.status["A"]
+g.save_sync(); assert z.News(q).synced=={"A":5}
+g.synced["A"]=6; g.save_sync(3600); assert z.News(q).synced=={"A":5}; g.save_sync(); assert z.News(q).synced=={"A":6}
+g.forget("A"); assert "A" not in g.synced
+for bad in ('{"x":','[1]','null','','{"a":"b","c":true,"d":-1,"e":1e99}'):
+    open(z.SYNC,"w").write(bad); assert z.News(q).synced=={},bad
+d=T.mktime((2026,12,31,9,5,0,0,0,-1)); real=T.time; z.time.time=lambda: d+60
+assert z.sync_time(d)=="31 Dec 09:05" and z.sync_time(None)=="never" and z.sync_time(d-400*86400).endswith(" 2025"); z.time.time=real
 # night hours
 N=z.is_night
 assert not N("off",23) and N("always",12) and N("21",21) and N("21",2) and not N("21",6) and not N("21",20) and N("20",20)

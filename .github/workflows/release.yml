@@ -20,4 +20,5 @@ jobs:
           if [ ! -f "$file" ]; then file=older-builds/$file; latest=false; fi
           { echo "## Change log"; awk -v b="$build" '/^## Build /{p=($3==b);next} /^Older builds are/{p=0} p' CHANGELOG.md; } > notes.md
           if [ "$build" -lt 17 ]; then echo "The device names in this file are examples." >> notes.md; fi
-          gh release create "$TAG" "$file" --verify-tag --latest=$latest --title "Zigbee Panel build $build" --notes-file notes.md
+          word=$(sed -nE "s/^## Build $build ([a-z]+) \\(.*/ \\1/p" CHANGELOG.md)      # such as "final"
+          gh release create "$TAG" "$file" --verify-tag --latest=$latest --title "Zigbee Panel build $build$word" --notes-file notes.md

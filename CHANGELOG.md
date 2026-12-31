@@ -1,5 +1,24 @@
 # Change log
 
+## Build 18 final (31 December 2026)
+
+### New
+
+- **Story counter.** In Settings, each news site that is on shows how many stories it has now. "All sites" is the sum of these numbers.
+- **Last sync.** Each news site shows the date and time when it last sent its stories, on or off. "never" means not yet. The times stay after a restart. If a site does not work, the last good time stays.
+- **A question before a site is removed.** Your own sites have an X instead of "Remove". It asks first: Remove or Cancel.
+
+### Changed
+
+- Sites that are off have grey text.
+- The Settings window is wider and lower. The help texts are shorter and stand to the right of the settings.
+- The build number is in line with "Look for news every".
+
+### Good to know
+
+- Your settings are kept. After the update, a site shows "never" until its next sync.
+- Tested on a pretend screen with pretend sites, not on the real Pi.
+
 ## Build 17 (30 December 2026)
 
 - **Your own names have their own file.** The order of the cards, the timers, the pump and the word before "build" are now in `~/.config/zigbee-panel/home.json`. The program contains only examples.

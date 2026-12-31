@@ -1,6 +1,6 @@
 # Zigbee Panel: handover
 
-Build 17. These notes were updated on Thursday, 31 December 2026.
+Build 18, final. These notes were updated on Thursday, 31 December 2026.
 
 They are for the owner, and for whoever changes the panel next (a person or Claude). Read parts 1 to 3 first.
 
@@ -8,15 +8,15 @@ They are for the owner, and for whoever changes the panel next (a person or Clau
 
 **Done**
 
-- Build 17 is finished, tested on a pretend screen, and released.
-- Builds 14 to 17 are on the public Releases page. Builds 14 to 16 there have example names; the originals with the real names stay in the private repo.
+- Build 18 is the final build: finished, tested on a pretend screen, and released.
+- Builds 14 to 18 are on the public Releases page. Builds 14 to 16 there have example names; the originals with the real names stay in the private repo.
 - The README is short and complete: features, hardware, software versions, install, use, problems, all screenshots, work time.
 - The private repo is the working place. The public repo follows it by itself.
 - The panel runs on the owner's Pi in Snap. The card order, bathroom timer, pump icon, pump times and power readings show there.
 
 **Still to check**
 
-- Which build is on the Pi: look at the bottom of the Settings window. It must say build 17.
+- Which build is on the Pi: look at the bottom of the Settings window. It must say build 18.
 - The orange pump warning with the real pump.
 - Night mode on the real screen.
 
@@ -59,7 +59,7 @@ Remember:
 1. `VERSION`, `BUILT` and the number in the file name
 2. `README.md`: file name and number in "Install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section.
 3. `HANDOVER.md`: every section that changed, and the history
-4. `CHANGELOG.md`
+4. `CHANGELOG.md`. The word after the number in the heading, such as `## Build 18 final (date)`, also comes in the release title
 5. `README-FIRST.txt`: the build number
 6. Work time: add a line to part 13, and update the total in `README.md`
 7. The tests: add the new features, then run `unit.py` and `scenarios.sh all`
@@ -77,11 +77,13 @@ Commits carry the owner's GitHub name, `patniknoy`, with Claude as co-author.
 - Green for on, dark for off, grey for what cannot be used. No "on/off" text on the setting buttons; switches keep it.
 - Smooth round edges, sharp text on whole pixels, a small bounce when something is chosen.
 - The clock large, slightly narrower than the font, with equal space around the date.
-- No confirmation or Cancel in the power menu or for purging; clicking elsewhere closes the menu.
+- No confirmation or Cancel in the power menu or for purging; clicking elsewhere closes the menu. Removing an own site does ask first.
 - Do not crop small photos. Words and buttons lie over the full-screen photo, so the screen does not jump.
 - No arrows in the news box, only the glow.
 - Titles: at most 3 lines in Snap, 2 in other windows.
-- The build line shows the full date, with two empty lines above it.
+- The build line shows the full date. It stands at the right in Settings: its top in line with "Look for news every", its left edge in line with the help texts.
+- Text of a site that is off is grey.
+- Counters must add up to the total on the screen.
 - Everything that matters later is written in these notes.
 - When asked for these notes as a download, the file name ends with the date: `Zigbee-Panel-HANDOVER-yyyymmdd.md`.
 - Short, plain English, without comparisons. Keep the README short: simple words, no long sentences.
@@ -108,6 +110,7 @@ One Python file with a Tkinter window. How to install, go back and remove it is 
 | `~/.config/zigbee-panel/window.json` | Default, Custom, Always top, Snap, night mode, pump warning |
 | `~/.config/zigbee-panel/news.json` | sites, times, photo layout, body text, hide videos, read stories |
 | `~/.config/zigbee-panel/read.json` | short codes, no addresses: `read` (at most 5000) and `gone` for deleted and purged stories (at most 8000) |
+| `~/.config/zigbee-panel/sync.json` | when each news site last sent its stories. Saved once an hour, at closing, and when a site is turned on or off |
 | `~/.config/zigbee-panel/motors.json` | motor running time of today |
 | `/dev/shm/zigbee-panel-<uid>/` | stories and photos, in memory only. Cleared by restart or power loss, as the owner asked |
 
@@ -117,7 +120,7 @@ The password is typed once to add the key. It is never saved.
 
 | Name | Now | Meaning |
 |---|---|---|
-| `VERSION`, `BUILT` | 17, date | shown in Settings: change both for each new build |
+| `VERSION`, `BUILT` | 18, date | shown in Settings: change both for each new build |
 | `ORDER`, `TIMERS`, `MOTORS`, `LABEL` | examples | the owner's real names are in `home.json`, never in the program |
 | `SIZE` | 1180 x 850 | Default window |
 | `SNAP_WIDTH` | 275 | Snap (1x6) width |
@@ -141,7 +144,10 @@ Device names are compared without looking at capitals, spaces or underscores.
 - **Grey:** whatever has no effect or cannot be used now is grey: switches without a connection or of an offline device, Custom without a saved size, Read means with Keep, bins of empty sites, news settings without sites, the arrows of the full view with one story. An offline device can still be tried: its switch only looks grey.
 - **News box:** photo with the title on top; the left and right edges glow on hover and turn the page; Settings appears on hover; clicking the site name shows one site only. Without a photo, or if it does not load: a larger title and body text from the top (at most 3 lines, 8 in Snap).
 - **Full-screen photo:** previous, next, Text (up to 3 lines of body text), Open site, Close. Clicking the title or Open site closes the view first, then opens the website.
-- **Settings window:** sites, a bin for each site, Purge all, add a site, the news settings as bars, Night mode, Pump warning, build number.
+- **Settings window:** sites with the last sync and the story counter, a bin for each site, Purge all, add a site, the news settings as bars, Night mode, Pump warning, build number.
+- **Last sync:** date and time of the last good answer of each site, on or off; "never" if there was none. A failed try does not change it.
+- **Story counter:** the stories in memory of each site that is on, also the hidden ones. "All sites" is the sum of the numbers on the screen.
+- **X on own sites:** asks "Remove ...?" in the line of "My sites". Remove, or Cancel.
 - **Read stories:** Keep (at first), Hide (they come back with Keep) or Delete (gone for good). **Read means:** Opened (after a click) or Shown (after it was in the news box once). With Hide and Shown, the left edge brings the last page back. Nothing counts as shown while the window is minimised, Screen off is on, the mouse is on the news box or the full view is open; it does count while another window covers the panel. Opened stories are saved at once, shown ones every 5 minutes and at closing, to spare the SD card.
 - **Bin, Purge all:** act at once, without a question or undo. Sites send the same stories again and again, so the panel keeps a short code of each removed story and skips it, also after a restart.
 - **After a restart or power loss** the stories in memory are gone. The panel then loads the newest ones again, which are often the same.
@@ -163,7 +169,7 @@ Top to bottom in the file:
 | `News` (thread) | asks each site when its time has come; keeps stories |
 | `Photos` (thread) | downloads, stores and composes photos |
 | `Mail` | queue from the threads to the window; a pipe wakes Tk, so there is no polling |
-| `start_ui()` | `Clock` (clock, date and setting buttons on one canvas), `Switch`, `Bar` (choices in one rectangle), `Round` (bin, Purge all, Remove), `Tile`, `Viewer` and the main `App` |
+| `start_ui()` | `Clock` (clock, date and setting buttons on one canvas), `Switch`, `Bar` (choices in one rectangle), `Round` (X, bin, Purge all, Remove), `Tile`, `Viewer` and the main `App` |
 | `install()` | copies the program and makes the icons |
 
 `keep_home` runs once at `--install`: it copies the names from an installed build 16 or older into `home.json`.
@@ -209,7 +215,7 @@ python3 unit.py             # logic
 bash scenarios.sh all       # pretend screen; pictures go to /tmp/shots
 ```
 
-One scenario: `window`, `news`, `view`, `motor`, `broken`, `videos`, `menu`, `hover`, `opened`, `shown`, `delete`, `nophoto`, `small`, `pump`, `night`, `purge`, `offline`, `many`, `plain` (without Pillow) or `switch`. Look at the pictures afterwards: the scenarios do not judge them. They use pretend shutdown commands and a pretend home folder (`/tmp/h`), but clear the panel's stored stories, so run them somewhere other than the Pi. `motor` and `broken` log one error on purpose. The clicks use fixed places: if the layout changes, change the numbers too.
+One scenario: `window`, `news`, `view`, `motor`, `broken`, `videos`, `menu`, `hover`, `opened`, `shown`, `delete`, `nophoto`, `small`, `pump`, `night`, `purge`, `offline`, `many`, `plain` (without Pillow), `switch` or `sync`. Look at the pictures afterwards: the scenarios do not judge them. They use pretend shutdown commands and a pretend home folder (`/tmp/h`), but clear the panel's stored stories, so run them somewhere other than the Pi. `motor` and `broken` log one error on purpose. The clicks use fixed places: if the layout changes, change the numbers too.
 
 ## 12. History
 
@@ -227,6 +233,7 @@ One scenario: `window`, `news`, `view`, `motor`, `broken`, `videos`, `menu`, `ho
 | 15 | larger clock, setting buttons on hover, Hide read stories, larger text for stories without a photo |
 | 16 | Settings window with bars, night mode, pump warning, Keep/Hide/Delete, bins and Purge all, grey rule, smooth shapes, bounce |
 | 17 | the owner's own names moved to `home.json`; examples in the program |
+| 18 final | story counter and last sync for each news site, grey text for sites that are off, X with a question, wider Settings window |
 
 Details of the newer builds are in `CHANGELOG.md`.
 
@@ -241,8 +248,9 @@ Track the time from now on. For each work session, write the date, the start (fi
 | before 30 December 2026, 20:05 | not recorded | not recorded | Builds 1 to 14 |
 | 30 December 2026 | 20:05 - 23:20 | 3 h 15 min | Builds 15 to 17, tests, both repos, releases, README |
 | 31 December 2026 | 07:13 - 07:20 | 7 min | Work time, these notes |
+| 31 December 2026 | 09:20 - 09:48 | 28 min | Build 18 final: story counter, last sync, X with a question |
 
-**Recorded total: 3 h 22 min**, without builds 1 to 14.
+**Recorded total: 3 h 50 min**, without builds 1 to 14.
 
 ## 14. Notes for the next Claude chat
 
