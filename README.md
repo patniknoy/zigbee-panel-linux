@@ -186,6 +186,13 @@ Use the names from Zigbee2MQTT. Then open the panel again.
 
 ![Full-screen photo](screenshots/full-screen.png)
 
+## Work time
+
+| Work | Time |
+|---|---|
+| Builds 1 to 14 | not recorded |
+| Builds 15 to 17, tests, GitHub and documents | about 3 hours 15 minutes (30 December 2026, 20:05 to 23:20) |
+
 ## More
 
 - [Handover notes](HANDOVER.md): code, tests and history

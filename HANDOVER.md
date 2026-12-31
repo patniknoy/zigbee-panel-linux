@@ -56,7 +56,7 @@ Remember:
 ### With every new build, do all of these
 
 1. `VERSION`, `BUILT` and the number in the file name
-2. `README.md`: file name and number in "Install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section
+2. `README.md`: file name and number in "Install", and new screenshots of every window and state that looks different; the README shows them all together at the top, and each one again in its own section. Add the work time to "Work time"
 3. `HANDOVER.md`: every section that changed, and the history
 4. `CHANGELOG.md`
 5. `README-FIRST.txt`: the build number
